@@ -76,6 +76,14 @@
   min-height: 100vh;
 }
 
+/* Compact mode - for thumbnails, removes wrapper styling */
+.cv-document-wrapper.cv-document-compact {
+  padding: 0;
+  gap: 0;
+  background-color: transparent;
+  min-height: auto;
+}
+
 /* ============================================ */
 /* A4/LETTER PAGE                               */
 /* ============================================ */

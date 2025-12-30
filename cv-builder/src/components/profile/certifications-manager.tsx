@@ -21,6 +21,7 @@ import {
 } from '@/services/profile-career.service';
 
 import { CertificationDocumentsManager } from './certification-documents-manager';
+import { CertificationIcon } from './highlight-constants';
 import { ProfileCardManager } from './ProfileCardManager';
 import { SortableCard } from './SortableCard';
 
@@ -337,8 +338,11 @@ function CertificationViewCard({
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <CardTitle>{certification.name}</CardTitle>
-            <CardDescription>{certification.issuer}</CardDescription>
+            <div className="flex items-center gap-2">
+              <CertificationIcon className="h-5 w-5 text-muted-foreground" />
+              <CardTitle>{certification.name}</CardTitle>
+            </div>
+            <CardDescription className="ml-7">{certification.issuer}</CardDescription>
             <div className="mt-2 flex flex-wrap gap-2 text-sm text-muted-foreground">
               {certification.date && (
                 <span>
@@ -408,8 +412,11 @@ function CertificationCardOverlay({ certification }: { certification: ProfileCer
     <Card className="rotate-3 cursor-grabbing opacity-80 shadow-xl">
       <CardHeader>
         <div>
-          <CardTitle>{certification.name}</CardTitle>
-          <CardDescription>{certification.issuer}</CardDescription>
+          <div className="flex items-center gap-2">
+            <CertificationIcon className="h-5 w-5 text-muted-foreground" />
+            <CardTitle>{certification.name}</CardTitle>
+          </div>
+          <CardDescription className="ml-7">{certification.issuer}</CardDescription>
           <div className="mt-2 flex flex-wrap gap-2 text-sm text-muted-foreground">
             {certification.date && <span>Issued {formatMonthYear(certification.date)}</span>}
             {certification.expiry_date && (

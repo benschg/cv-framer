@@ -14,6 +14,13 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import type { HighlightType, ProfileHighlight } from '@/types/profile-career.types';
 
+import {
+  AchievementIcon,
+  HighlightIcon,
+  MehrwertIcon,
+  UspIcon,
+} from './highlight-constants';
+
 interface HighlightEditFormProps {
   formData: Partial<ProfileHighlight>;
   onFieldChange: (field: keyof ProfileHighlight, value: string | HighlightType) => void;
@@ -44,12 +51,30 @@ export function HighlightEditForm({ formData, onFieldChange, onDone, t }: Highli
               <SelectValue placeholder={t('profile.highlights.typeLabel')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="highlight">{t('profile.highlights.types.highlight')}</SelectItem>
-              <SelectItem value="achievement">
-                {t('profile.highlights.types.achievement')}
+              <SelectItem value="highlight">
+                <span className="flex items-center gap-2">
+                  <HighlightIcon className="h-4 w-4" />
+                  {t('profile.highlights.types.highlight')}
+                </span>
               </SelectItem>
-              <SelectItem value="mehrwert">{t('profile.highlights.types.mehrwert')}</SelectItem>
-              <SelectItem value="usp">{t('profile.highlights.types.usp')}</SelectItem>
+              <SelectItem value="achievement">
+                <span className="flex items-center gap-2">
+                  <AchievementIcon className="h-4 w-4" />
+                  {t('profile.highlights.types.achievement')}
+                </span>
+              </SelectItem>
+              <SelectItem value="mehrwert">
+                <span className="flex items-center gap-2">
+                  <MehrwertIcon className="h-4 w-4" />
+                  {t('profile.highlights.types.mehrwert')}
+                </span>
+              </SelectItem>
+              <SelectItem value="usp">
+                <span className="flex items-center gap-2">
+                  <UspIcon className="h-4 w-4" />
+                  {t('profile.highlights.types.usp')}
+                </span>
+              </SelectItem>
             </SelectContent>
           </Select>
         </div>

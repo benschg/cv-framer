@@ -16,6 +16,12 @@ import {
   updateHighlight,
 } from '@/services/profile-career.service';
 
+import {
+  AchievementIcon,
+  HighlightIcon,
+  MehrwertIcon,
+  UspIcon,
+} from './highlight-constants';
 import { HighlightEditForm } from './highlight-edit-form';
 import { HighlightViewCard } from './highlight-view-card';
 import { ProfileCardManager } from './ProfileCardManager';
@@ -98,6 +104,7 @@ export const HighlightsManager = forwardRef<HighlightsManagerRef, HighlightsMana
             size="sm"
             onClick={() => setFilterType('highlight')}
           >
+            <HighlightIcon className="mr-1.5 h-4 w-4" />
             {t('profile.highlights.filterHighlight')}
           </Button>
           <Button
@@ -105,6 +112,7 @@ export const HighlightsManager = forwardRef<HighlightsManagerRef, HighlightsMana
             size="sm"
             onClick={() => setFilterType('achievement')}
           >
+            <AchievementIcon className="mr-1.5 h-4 w-4" />
             {t('profile.highlights.filterAchievement')}
           </Button>
           <Button
@@ -112,6 +120,7 @@ export const HighlightsManager = forwardRef<HighlightsManagerRef, HighlightsMana
             size="sm"
             onClick={() => setFilterType('mehrwert')}
           >
+            <MehrwertIcon className="mr-1.5 h-4 w-4" />
             {t('profile.highlights.filterMehrwert')}
           </Button>
           <Button
@@ -119,6 +128,7 @@ export const HighlightsManager = forwardRef<HighlightsManagerRef, HighlightsMana
             size="sm"
             onClick={() => setFilterType('usp')}
           >
+            <UspIcon className="mr-1.5 h-4 w-4" />
             {t('profile.highlights.filterUSP')}
           </Button>
         </div>
