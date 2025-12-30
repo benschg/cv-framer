@@ -31,7 +31,8 @@
       "Bash(bun run lint)",
       "Bash(bun run format:*)",
       "Bash(bun run lint:fix:*)",
-      "Bash(bun run test:*)"
+      "Bash(bun run test:*)",
+      "Bash(grep:*)"
     ]
   }
 }
