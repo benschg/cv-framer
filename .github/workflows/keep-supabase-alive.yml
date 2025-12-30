@@ -1,0 +1,50 @@
+# Keep Supabase Project Alive
+#
+# Supabase free tier projects automatically pause after 1 week of inactivity.
+# This workflow prevents that by making a daily API request to keep the project active.
+#
+# SETUP REQUIRED:
+# 1. Go to your GitHub repository → Settings → Secrets and variables → Actions
+# 2. Add the following repository secrets:
+#    - SUPABASE_URL: Your Supabase project URL (e.g., https://xxxxx.supabase.co)
+#    - SUPABASE_ANON_KEY: Your Supabase anon/public key
+#
+# You can find these values in your Supabase dashboard:
+# Project Settings → API → Project URL and Project API keys (anon/public)
+
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Runs daily at 8:00 AM UTC
+    # Cron format: minute hour day-of-month month day-of-week
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    # Allows manual triggering from the Actions tab
+
+jobs:
+  ping-supabase:
+    name: Ping Supabase Database
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send keep-alive request
+        run: |
+          echo "Pinging Supabase to prevent project pause..."
+
+          response=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}")
+
+          echo "Response status code: $response"
+
+          if [ "$response" -ge 200 ] && [ "$response" -lt 300 ]; then
+            echo "Success! Supabase project is active."
+          else
+            echo "Warning: Received status code $response"
+            exit 1
+          fi
+
+      - name: Log timestamp
+        run: echo "Keep-alive ping completed at $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
