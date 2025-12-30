@@ -166,6 +166,7 @@ export function CVThumbnail({ cv, className }: CVThumbnailProps) {
               displaySettings={cv.display_settings}
               language={cv.language}
               isInteractive={false}
+              compact={true}
               zoom={zoom}
               workExperiences={workExperiences}
               educations={educations}
@@ -190,6 +191,7 @@ export function CVThumbnail({ cv, className }: CVThumbnailProps) {
               displaySettings={cv.display_settings}
               language={cv.language}
               isInteractive={false}
+              compact={true}
               zoom={zoom}
               workExperiences={workExperiences}
               educations={educations}

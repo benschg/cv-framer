@@ -185,7 +185,7 @@ export default function CVDashboardPage() {
         /* Grid View */
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {cvs.map((cv) => (
-            <Card key={cv.id} className="group overflow-visible">
+            <Card key={cv.id} className="group max-w-[280px] overflow-visible">
               <Link href={`/cv/${cv.id}`} className="block">
                 <CVThumbnail cv={cv} />
               </Link>

@@ -26,6 +26,8 @@ export interface CVPreviewProps {
   userProfile?: UserProfile;
   /** Zoom level (0-1 scale, e.g., 0.5 = 50%) */
   zoom?: number;
+  /** Compact mode - removes wrapper padding/background for thumbnail use */
+  compact?: boolean;
   /** Enable interactive section editing */
   isInteractive?: boolean;
   /** Callback when page break is toggled */
@@ -74,6 +76,7 @@ export const CVPreview = forwardRef<HTMLDivElement, CVPreviewProps>(function CVP
     keyCompetences,
     userProfile,
     zoom = 1,
+    compact = false,
     isInteractive = false,
     onPageBreakToggle,
     onSectionMove,
@@ -105,6 +108,7 @@ export const CVPreview = forwardRef<HTMLDivElement, CVPreviewProps>(function CVP
         keyCompetences={keyCompetences}
         userProfile={userProfile}
         zoom={zoom}
+        compact={compact}
         isInteractive={isInteractive}
         onPageBreakToggle={onPageBreakToggle}
         onSectionMove={onSectionMove}

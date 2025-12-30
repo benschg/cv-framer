@@ -45,6 +45,8 @@ interface CVDocumentProps {
   photoUrl?: string | null;
   /** Custom layout config - if not provided, uses default based on layoutMode */
   layoutConfig?: CVLayoutConfig;
+  /** Compact mode - removes wrapper padding/background for thumbnail use */
+  compact?: boolean;
   /** Work experiences with per-CV selections */
   workExperiences?: CVWorkExperienceWithSelection[];
   /** Educations with per-CV selections */
@@ -96,6 +98,7 @@ export const CVDocument = forwardRef<HTMLDivElement, CVDocumentProps>(
       language = 'en',
       photoUrl,
       layoutConfig,
+      compact = false,
       workExperiences,
       educations,
       skillCategories,
@@ -336,10 +339,13 @@ export const CVDocument = forwardRef<HTMLDivElement, CVDocumentProps>(
       '--cv-font-family': `'${fontFamily}', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
     } as React.CSSProperties;
 
+    // Wrapper class - compact mode removes padding/background
+    const wrapperClassName = compact ? 'cv-document-wrapper cv-document-compact' : 'cv-document-wrapper';
+
     // Empty state
     if (totalPages === 0) {
       return (
-        <div className="cv-document-wrapper" data-theme={theme} ref={ref} style={cssVars}>
+        <div className={wrapperClassName} data-theme={theme} ref={ref} style={cssVars}>
           <CVPage pageNumber={1} totalPages={1} format={format} zoom={zoom}>
             <div className="cv-main-content cv-full-width">
               <div className="py-8 text-center text-[var(--cv-text-muted)]">
@@ -358,7 +364,7 @@ export const CVDocument = forwardRef<HTMLDivElement, CVDocumentProps>(
     let visiblePageNumber = 0;
 
     return (
-      <div className="cv-document-wrapper" data-theme={theme} ref={ref} style={cssVars}>
+      <div className={wrapperClassName} data-theme={theme} ref={ref} style={cssVars}>
         {layout.pages.map((pageLayout, pageIndex) => {
           // Skip pages without content
           if (!pageHasContent(pageIndex)) return null;
